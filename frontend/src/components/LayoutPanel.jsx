@@ -13,6 +13,7 @@ export default function LayoutPanel() {
           <span className="font-titulo font-semibold ml-2">Panel interno</span>
           <nav aria-label="Panel" className="flex flex-wrap gap-2 nav:ml-6">
             <NavLink to="/panel" end className={enlace}>Solicitudes</NavLink>
+            <NavLink to="/panel/efectividad" className={enlace}>Efectividad</NavLink>
             <NavLink to="/panel/obras" className={enlace}>Portafolio</NavLink>
             {usuario.rol === 'GERENCIA' && <NavLink to="/panel/usuarios" className={enlace}>Usuarios</NavLink>}
           </nav>

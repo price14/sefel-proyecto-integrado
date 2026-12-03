@@ -101,6 +101,7 @@ Medido contra MySQL 8.4 en Docker desde el mismo equipo, sin red real entre el c
 | CC-38 · CC-28 y CC-29 | Reserva del nombre del cliente y origen de los adjuntos. | Columnas `obras.cliente` y `obras.cliente_reservado`, y `adjuntos.origen` (CLIENTE o SEFEL). El cliente solo puede descargar los documentos de SEFEL de su propia solicitud. | E-19, E-30, E-33 | Desarrollado y probado |
 | CC-39 · usuario:administrar | La matriz RBAC daba a Gerencia el permiso de administrar usuarios, pero no había pantalla. | Vista «Usuarios» (solo Gerencia): alta con la política de contraseñas, activar o desactivar y desbloquear. | PI-07b; E-22 | Desarrollado y probado |
 | CC-40 · RF-05 (datos semiestructurados) | Usar la columna JSON `datos_extra` desde el formulario. | Campo opcional «Superficie aprox. (m²)», guardado en `datos_extra` y mostrado en el detalle. | Detalle del panel | Desarrollado |
+| CC-41 · RF-17 (efectividad del sitio) | Solicitado por el equipo (3-dic-2026): ver la efectividad de la página comparando solicitudes aceptadas y rechazadas. | Vista «Efectividad» en el panel (ambos roles, permiso `panel:resumen`) y endpoint `GET /api/admin/efectividad?desde&hasta`: tasa de aceptación sobre solicitudes cerradas, aceptadas/rechazadas/en curso, desglose por tipo de servicio y por mes de ingreso, con tabla alternativa. Colores validados para daltonismo. | Prueba de integración CC-41; revisión visual a 1280 y 360 px | Desarrollado y probado |
 
 ## 7. Limitaciones y pendientes
 

@@ -207,6 +207,24 @@ describe('Gestión de estados', () => {
     expect(Object.keys(r.body.resumen)).toHaveLength(6);
     expect(r.body.total).toBe(await db.modelos.Solicitud.count());
   });
+
+  test('CC-41 efectividad: aceptadas vs rechazadas cuadra con el resumen', async () => {
+    const [e, r] = await Promise.all([
+      request(app).get('/api/admin/efectividad').set(auth('admin')),
+      request(app).get('/api/admin/resumen').set(auth('admin')),
+    ]);
+    expect(e.status).toBe(200);
+    expect(e.body.aceptadas).toBe(r.body.resumen.ACEPTADA);
+    expect(e.body.rechazadas).toBe(r.body.resumen.RECHAZADA);
+    expect(e.body.aceptadas + e.body.rechazadas + e.body.en_curso).toBe(e.body.total);
+    const esperado = e.body.cerradas ? Math.round((e.body.aceptadas / e.body.cerradas) * 1000) / 10 : null;
+    expect(e.body.tasa_aceptacion).toBe(esperado);
+    expect(e.body.por_servicio.reduce((s, x) => s + x.aceptadas + x.rechazadas + x.en_curso, 0)).toBe(e.body.total);
+    expect(e.body.por_mes.reduce((s, x) => s + x.aceptadas + x.rechazadas + x.en_curso, 0)).toBeLessThanOrEqual(e.body.total);
+    const vacio = await request(app).get('/api/admin/efectividad').query({ hasta: '2020-01-01' }).set(auth('admin'));
+    expect(vacio.body).toMatchObject({ total: 0, tasa_aceptacion: null, por_mes: [] });
+    expect((await request(app).get('/api/admin/efectividad')).status).toBe(401);
+  });
 });
 
 describe('Cabeceras y paginación', () => {

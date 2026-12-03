@@ -69,6 +69,66 @@ router.get('/resumen', requiere('panel:resumen'), async (req, res, next) => {
   }
 });
 
+// CC-41: efectividad del sitio, comparando solicitudes aceptadas y rechazadas.
+// La tasa de aceptación considera solo las solicitudes cerradas (aceptadas + rechazadas).
+const tasa = (a, r) => (a + r > 0 ? Math.round((a / (a + r)) * 1000) / 10 : null);
+const mesDe = (d) => `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, '0')}`;
+
+router.get('/efectividad', requiere('panel:resumen'), async (req, res, next) => {
+  try {
+    const { desde, hasta } = req.query;
+    const where = {};
+    if (fechaValida(desde) || fechaValida(hasta)) {
+      where.creado_en = {};
+      if (fechaValida(desde)) where.creado_en[Op.gte] = new Date(`${desde}T00:00:00Z`);
+      if (fechaValida(hasta)) where.creado_en[Op.lt] = new Date(new Date(`${hasta}T00:00:00Z`).getTime() + 86400000);
+    }
+    const filas = await modelos.Solicitud.findAll({ where, attributes: ['estado', 'tipo_servicio', 'creado_en'], raw: true });
+
+    const vacio = () => ({ aceptadas: 0, rechazadas: 0, en_curso: 0 });
+    const sumar = (acc, estado) => {
+      if (estado === 'ACEPTADA') acc.aceptadas += 1;
+      else if (estado === 'RECHAZADA') acc.rechazadas += 1;
+      else acc.en_curso += 1;
+    };
+    const global = vacio();
+    const servicios = new Map(SERVICIOS.map((s) => [s, vacio()]));
+    const meses = new Map();
+    for (const f of filas) {
+      sumar(global, f.estado);
+      if (!servicios.has(f.tipo_servicio)) servicios.set(f.tipo_servicio, vacio());
+      sumar(servicios.get(f.tipo_servicio), f.estado);
+      const m = mesDe(new Date(f.creado_en));
+      if (!meses.has(m)) meses.set(m, vacio());
+      sumar(meses.get(m), f.estado);
+    }
+
+    // Meses consecutivos (sin huecos) entre el primero y el último con datos; máximo los 12 más recientes.
+    const claves = [...meses.keys()].sort();
+    const por_mes = [];
+    if (claves.length) {
+      const [a0, m0] = claves[0].split('-').map(Number);
+      const [a1, m1] = claves[claves.length - 1].split('-').map(Number);
+      for (let a = a0, m = m0; a < a1 || (a === a1 && m <= m1); m === 12 ? (a += 1, m = 1) : (m += 1)) {
+        const k = `${a}-${String(m).padStart(2, '0')}`;
+        const v = meses.get(k) || vacio();
+        por_mes.push({ mes: k, ...v, tasa: tasa(v.aceptadas, v.rechazadas) });
+      }
+    }
+
+    res.json({
+      total: filas.length,
+      ...global,
+      cerradas: global.aceptadas + global.rechazadas,
+      tasa_aceptacion: tasa(global.aceptadas, global.rechazadas),
+      por_servicio: [...servicios].map(([servicio, v]) => ({ servicio, ...v, tasa: tasa(v.aceptadas, v.rechazadas) })),
+      por_mes: por_mes.slice(-12),
+    });
+  } catch (e) {
+    next(e);
+  }
+});
+
 async function cargarDetalle(id) {
   const s = await modelos.Solicitud.findByPk(id, {
     include: [

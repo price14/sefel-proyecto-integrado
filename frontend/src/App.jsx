@@ -15,6 +15,7 @@ import Acceso from './pages/panel/Acceso';
 import Panel from './pages/panel/Panel';
 import Detalle from './pages/panel/Detalle';
 import Obras from './pages/panel/Obras';
+import Efectividad from './pages/panel/Efectividad';
 import Usuarios from './pages/panel/Usuarios';
 
 function NoEncontrada() {
@@ -46,6 +47,7 @@ export default function App() {
         <Route index element={<Panel />} />
         <Route path="solicitudes/:id" element={<Detalle />} />
         <Route path="obras" element={<Obras />} />
+        <Route path="efectividad" element={<Efectividad />} />
         <Route path="usuarios" element={<RequiereSesion rol="GERENCIA"><Usuarios /></RequiereSesion>} />
       </Route>
     </Routes>

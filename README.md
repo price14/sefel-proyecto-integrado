@@ -74,8 +74,9 @@ docker compose down -v            # detener y BORRAR datos (vuelve a la demostra
 5. **Acceso interno** con la cuenta de Administrador: busque el folio y compruebe que servicio, comuna y descripción coinciden.
 6. Cambie el estado a *En evaluación* con un mensaje. En **Consultar estado** el cliente ve el cambio.
 7. Compruebe que el Administrador no puede cotizar: la opción aparece deshabilitada. Cierre sesión, ingrese como Gerencia y cotice: aparece la vigencia de 30 días.
-8. Cierre sesión e intente volver al detalle: el sistema exige autenticación.
-9. Repita el formulario con el navegador a 360 px de ancho.
+8. En **Efectividad** revise la comparativa de aceptadas y rechazadas (tasa de aceptación, por servicio y por mes).
+9. Cierre sesión e intente volver al detalle: el sistema exige autenticación.
+10. Repita el formulario con el navegador a 360 px de ancho.
 
 > El token de sesión vive solo en memoria (decisión de seguridad del Informe 2), así que **recargar la página del panel obliga a iniciar sesión otra vez**. Los datos sí quedan guardados.
 
@@ -87,7 +88,7 @@ Las pruebas usan el MySQL de Docker Compose (`127.0.0.1:3307`) con una base apar
 cd backend
 npm install
 npm run test:unit          # 36 pruebas unitarias (PU-01 a PU-34 + 2 adicionales)
-npm run test:integration   # 22 pruebas de integración (PI-01 a PI-13 + casos CC-10, CC-28, CC-29)
+npm run test:integration   # 23 pruebas de integración (PI-01 a PI-13 + casos CC-10, CC-28, CC-29, CC-41)
 npm run test:coverage      # ambas, con reporte de cobertura
 npm run perf               # PR-01 a PR-04 con autocannon (500 solicitudes precargadas)
 ```

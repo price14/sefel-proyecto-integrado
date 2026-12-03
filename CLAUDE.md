@@ -21,14 +21,14 @@ Si se modifica un .docx/.xlsx, regenerar `docs/txt/` con `powershell -File docs\
 
 ## Estado actual (3-dic-2026)
 
-**Sistema funcional de la Evaluación 3 construido y probado** (entrega: 3-dic-2026). Ver [README.md](README.md) para instalarlo y [docs/Evaluacion3_Resultados.md](docs/Evaluacion3_Resultados.md) para la Matriz 4.1 completa (35/35 filas), las pruebas, los defectos DEF-01..04 y los cambios nuevos CC-34..CC-40.
+**Sistema funcional de la Evaluación 3 construido y probado** (entrega: 3-dic-2026). Ver [README.md](README.md) para instalarlo y [docs/Evaluacion3_Resultados.md](docs/Evaluacion3_Resultados.md) para la Matriz 4.1 completa (35/35 filas), las pruebas, los defectos DEF-01..04 y los cambios nuevos CC-34..CC-41.
 - **CC-31**: despliegue local con Docker Compose (`docker compose up -d --build` → http://localhost:8080; Mailpit :8025; n8n :5678; MySQL 127.0.0.1:3307).
 - **CC-32**: solo dos roles: `ADMINISTRADOR` y `GERENCIA`.
 - **CC-33**: correo real a Mailpit vía n8n; WhatsApp simulado y registrado en la tabla `notificaciones`.
 
 Estructura: `backend/` (API, `sql/schema.sql`, `tests/`), `frontend/` (React), `n8n/` (flujo con importación automática), `e2e/` (recorrido Playwright de la Matriz 4.1, genera `docs/evidencias/`).
 
-Comandos: `cd backend && npm test` (62 pruebas; requiere el MySQL de Compose, usa la base `sefel_test`), `npm run perf`, `cd e2e && npm run evidencias`. `docker compose down -v` reinicia los datos de demostración.
+Comandos: `cd backend && npm test` (63 pruebas; requiere el MySQL de Compose, usa la base `sefel_test`), `npm run perf`, `cd e2e && npm run evidencias`. `docker compose down -v` reinicia los datos de demostración.
 
 Notas para trabajar en el código:
 - El token JWT vive solo en memoria: en las pruebas E2E no use `page.goto` a rutas del panel (cierra la sesión); navegue con los enlaces.
