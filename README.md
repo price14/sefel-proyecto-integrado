@@ -87,7 +87,7 @@ Las pruebas usan el MySQL de Docker Compose (`127.0.0.1:3307`) con una base apar
 ```bash
 cd backend
 npm install
-npm run test:unit          # 36 pruebas unitarias (PU-01 a PU-34 + 2 adicionales)
+npm run test:unit          # 37 pruebas unitarias (PU-01 a PU-34 + 3 adicionales)
 npm run test:integration   # 23 pruebas de integración (PI-01 a PI-13 + casos CC-10, CC-28, CC-29, CC-41)
 npm run test:coverage      # ambas, con reporte de cobertura
 npm run perf               # PR-01 a PR-04 con autocannon (500 solicitudes precargadas)

@@ -103,6 +103,18 @@ describe('adjuntos.js · RF-06 / RNF-07', () => {
 
 describe('validaciones.js · RF-05 / RNF-06', () => {
   test('PU-18 solicitud completa', () => expect(validarSolicitud(solicitudValida()).ok).toBe(true));
+
+  test('PU-18b fecha estimada: no se acepta una fecha anterior a hoy (hora de Chile)', () => {
+    // 3-dic-2026 a las 23:30 en Chile (UTC-3) = 4-dic 02:30 UTC: "hoy" sigue siendo el 3.
+    const ahora = new Date('2026-12-04T02:30:00Z');
+    const con = (fecha_estimada) => validarSolicitud({ ...solicitudValida(), fecha_estimada }, ahora);
+    expect(con('2026-12-02').errores.fecha_estimada).toBe('La fecha estimada no puede ser anterior a hoy');
+    expect(con('2025-12-31').ok).toBe(false);
+    expect(con('2026-12-03').ok).toBe(true);
+    expect(con('2027-01-15').ok).toBe(true);
+    expect(con('2027-02-30').errores.fecha_estimada).toBe('Fecha inválida');
+    expect(con('').ok).toBe(true);
+  });
   test('PU-19 descripción de 29 caracteres (límite 30)', () => {
     const r = validarSolicitud({ ...solicitudValida(), descripcion: 'x'.repeat(29) });
     expect(r.errores.descripcion).toMatch(/mínimo 30/);

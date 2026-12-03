@@ -9,6 +9,12 @@ import { RESUMEN_LEY } from './Privacidad';
 
 const CAMPOS_PASO1 = ['tipo_cliente', 'cliente_nombre', 'cliente_rut', 'cliente_email', 'cliente_tel', 'razon_social', 'rut_empresa', 'orden_compra'];
 
+// Fecha de hoy del navegador en formato AAAA-MM-DD (mínimo del calendario).
+const hoyLocal = () => {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+};
+
 export default function Solicitud() {
   const [params] = useSearchParams();
   const servicioInicial = SERVICIOS.some((s) => s.nombre === params.get('servicio')) ? params.get('servicio') : '';
@@ -52,6 +58,7 @@ export default function Solicitud() {
     if (!v.tipo_servicio) e.tipo_servicio = 'Seleccione un tipo de servicio';
     if (!v.urgencia) e.urgencia = 'Seleccione la urgencia';
     if (v.descripcion.trim().length < 30) e.descripcion = 'La descripción requiere mínimo 30 caracteres';
+    if (v.fecha_estimada && v.fecha_estimada < hoyLocal()) e.fecha_estimada = 'La fecha estimada no puede ser anterior a hoy';
     if (v.metraje_m2 && !(Number(v.metraje_m2) > 0)) e.metraje_m2 = 'Ingrese un número mayor que cero';
     if (!v.consentimiento) e.consentimiento = 'Debe aceptar la política de privacidad';
     return e;
@@ -187,7 +194,7 @@ export default function Solicitud() {
                 <input type="text" placeholder="Coelemu" {...c('ubicacion')} />
               </Campo>
               <Campo id="fecha_estimada" etiqueta="Fecha estimada" error={errores.fecha_estimada}>
-                <input type="date" {...c('fecha_estimada')} />
+                <input type="date" min={hoyLocal()} {...c('fecha_estimada')} />
               </Campo>
               <Campo id="metraje_m2" etiqueta="Superficie aprox. (m²)" error={errores.metraje_m2}>
                 <input type="number" min="0" step="any" inputMode="decimal" {...c('metraje_m2')} />

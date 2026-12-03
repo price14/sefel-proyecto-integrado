@@ -8,6 +8,15 @@ const TELEFONO = /^\+?\d[\d\s]{7,14}$/;
 const DESC_MIN = 30;
 const DESC_MAX = 3000;
 
+// Fecha de hoy (AAAA-MM-DD) en la zona horaria de Chile, independiente de la del servidor.
+const hoyChile = (ahora = new Date()) => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Santiago' }).format(ahora);
+// Fecha de calendario real (rechaza, por ejemplo, 2026-02-30).
+const fechaReal = (s) => {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(s)) return false;
+  const d = new Date(`${s}T00:00:00Z`);
+  return !Number.isNaN(d.getTime()) && d.toISOString().slice(0, 10) === s;
+};
+
 const txt = (v) => (v === undefined || v === null ? '' : String(v).trim());
 const verdadero = (v) => v === true || v === 'true' || v === '1' || v === 1 || v === 'on';
 
@@ -20,7 +29,7 @@ function validarEmail(email) {
  * Valida y normaliza los datos del formulario público.
  * Devuelve { ok, datos } o { ok:false, errores: {campo: mensaje} }.
  */
-function validarSolicitud(entrada = {}) {
+function validarSolicitud(entrada = {}, ahora = new Date()) {
   const errores = {};
   const tipoCliente = txt(entrada.tipo_cliente || 'PERSONA').toUpperCase();
   const d = {
@@ -61,8 +70,9 @@ function validarSolicitud(entrada = {}) {
   if (d.descripcion.length < DESC_MIN) errores.descripcion = `La descripción requiere mínimo ${DESC_MIN} caracteres`;
   else if (d.descripcion.length > DESC_MAX) errores.descripcion = `La descripción admite máximo ${DESC_MAX} caracteres`;
   if (d.ubicacion && d.ubicacion.length > 160) errores.ubicacion = 'Máximo 160 caracteres';
-  if (d.fecha_estimada && (!/^\d{4}-\d{2}-\d{2}$/.test(d.fecha_estimada) || Number.isNaN(Date.parse(d.fecha_estimada)))) {
-    errores.fecha_estimada = 'Fecha inválida';
+  if (d.fecha_estimada) {
+    if (!fechaReal(d.fecha_estimada)) errores.fecha_estimada = 'Fecha inválida';
+    else if (d.fecha_estimada < hoyChile(ahora)) errores.fecha_estimada = 'La fecha estimada no puede ser anterior a hoy';
   }
   if (!d.consentimiento) errores.consentimiento = 'Debe aceptar la política de privacidad';
 
@@ -81,4 +91,4 @@ function validarSolicitud(entrada = {}) {
   return { ok: true, datos: d };
 }
 
-module.exports = { validarSolicitud, validarEmail, DESC_MIN };
+module.exports = { validarSolicitud, validarEmail, hoyChile, DESC_MIN };

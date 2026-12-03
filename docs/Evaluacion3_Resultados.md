@@ -89,6 +89,7 @@ Medido contra MySQL 8.4 en Docker desde el mismo equipo, sin red real entre el c
 | DEF-02 | Importación del flujo n8n | n8n 1.123 no activaba el flujo importado por consola (faltaba la versión en `workflow_history`). | Media | Script `n8n/historial.js` que registra la versión antes de activar. | Arranque limpio; el log muestra «Activating workflow» | Cerrado |
 | DEF-03 | Prueba E2E E-15 | El nodo de código de n8n tenía saltos de línea reales dentro de cadenas y fallaba; no se enviaban correos. | Alta | Se reescribió el nodo con `String.fromCharCode(10)`. | E-15: correo al cliente y alerta interna en Mailpit | Cerrado |
 | DEF-04 | Revisión visual de capturas | Las tarjetas mostraban una sombra rojiza: la clase `shadow-sefel` coincidía con el color `sefel` de Tailwind. | Baja | Se renombró la sombra a `shadow-suave`. | Capturas E-01 a E-35 regeneradas | Cerrado |
+| DEF-05 | Revisión del equipo (3-dic-2026) | El formulario aceptaba una «Fecha estimada» anterior a hoy, tanto en el navegador como en la API. | Media | El calendario no permite elegir días pasados (`min` = hoy). El formulario y el servidor rechazan la fecha con «La fecha estimada no puede ser anterior a hoy». El servidor calcula «hoy» con la hora de Chile y también rechaza fechas inexistentes (por ejemplo, 30 de febrero). | PU-18b; POST a la API con fecha pasada → 400; formulario muestra el error y no envía | Cerrado |
 
 ## 6. Registro de cambios: nuevas entradas (continúa la numeración)
 
