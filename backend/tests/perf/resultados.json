@@ -1,0 +1,59 @@
+{
+  "fecha": "2026-12-03T03:40:49.994Z",
+  "node": "v26.14.0",
+  "base_datos": "MySQL 8.4 (Docker)",
+  "resultados": [
+    {
+      "id": "PR-01",
+      "escenario": "Consulta pública de estado",
+      "conexiones": 50,
+      "duracion_s": 10,
+      "peticiones": 14975,
+      "req_por_s": 1498,
+      "latencia_media_ms": 32.86,
+      "latencia_p97_5_ms": 45,
+      "umbral_ms": 300,
+      "errores": 0,
+      "resultado": "Aprobada"
+    },
+    {
+      "id": "PR-02",
+      "escenario": "Registro de solicitud",
+      "conexiones": 20,
+      "duracion_s": 10,
+      "peticiones": 8614,
+      "req_por_s": 861,
+      "latencia_media_ms": 22.69,
+      "latencia_p97_5_ms": 31,
+      "umbral_ms": 800,
+      "errores": 0,
+      "resultado": "Aprobada"
+    },
+    {
+      "id": "PR-03",
+      "escenario": "Listado del panel (500+ solicitudes)",
+      "conexiones": 20,
+      "duracion_s": 10,
+      "peticiones": 9377,
+      "req_por_s": 938,
+      "latencia_media_ms": 20.83,
+      "latencia_p97_5_ms": 27,
+      "umbral_ms": 800,
+      "errores": 0,
+      "resultado": "Aprobada"
+    },
+    {
+      "id": "PR-04",
+      "escenario": "Resumen ejecutivo",
+      "conexiones": 20,
+      "duracion_s": 10,
+      "peticiones": 15058,
+      "req_por_s": 1506,
+      "latencia_media_ms": 12.78,
+      "latencia_p97_5_ms": 16,
+      "umbral_ms": 500,
+      "errores": 0,
+      "resultado": "Aprobada"
+    }
+  ]
+}

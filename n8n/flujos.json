@@ -1,0 +1,114 @@
+[
+  {
+    "id": "SefelNotif000001",
+    "name": "SEFEL · Notificaciones de solicitudes",
+    "active": false,
+    "settings": {
+      "executionOrder": "v1",
+      "saveDataSuccessExecution": "all",
+      "saveManualExecutions": true
+    },
+    "nodes": [
+      {
+        "id": "a1b2c3d4-0001-4000-8000-000000000001",
+        "name": "Webhook",
+        "type": "n8n-nodes-base.webhook",
+        "typeVersion": 2,
+        "position": [
+          0,
+          0
+        ],
+        "webhookId": "b1c2d3e4-0001-4000-8000-0000000000aa",
+        "parameters": {
+          "httpMethod": "POST",
+          "path": "sefel-notificaciones",
+          "responseMode": "onReceived",
+          "options": {}
+        }
+      },
+      {
+        "id": "a1b2c3d4-0001-4000-8000-000000000002",
+        "name": "Preparar correos",
+        "type": "n8n-nodes-base.code",
+        "typeVersion": 2,
+        "position": [
+          260,
+          -100
+        ],
+        "parameters": {
+          "jsCode": "// Arma el correo para el cliente y, si es una solicitud nueva, la alerta interna.\nconst NL = String.fromCharCode(10);\nconst p = $input.first().json.body;\nconst lineas = ['Hola ' + p.cliente_nombre + ',', '',\n  p.evento === 'REGISTRO' ? 'Recibimos su solicitud de evaluación (' + p.tipo_servicio + ').' : 'El estado de su solicitud cambió.',\n  '', 'Código de seguimiento: ' + p.codigo, 'Estado actual: ' + p.estado_texto];\nif (p.mensaje) lineas.push('Mensaje de SEFEL: ' + p.mensaje);\nlineas.push('', 'Consulte el avance en: ' + p.url_consulta, '', 'SEFEL Ingeniería & Construcción');\nconst salida = [{ json: { para: p.cliente_email, asunto: 'SEFEL · Solicitud ' + p.codigo + ': ' + p.estado_texto, texto: lineas.join(NL) } }];\nif (p.evento === 'REGISTRO') {\n  salida.push({ json: {\n    para: p.alerta_email,\n    asunto: '[Alerta interna] Nueva solicitud ' + p.codigo + ' (' + p.urgencia + ')',\n    texto: ['Nueva solicitud ' + p.codigo, 'Servicio: ' + p.tipo_servicio, 'Urgencia: ' + p.urgencia, 'Revise el panel interno.'].join(NL),\n  } });\n}\nreturn salida;"
+        }
+      },
+      {
+        "id": "a1b2c3d4-0001-4000-8000-000000000003",
+        "name": "Enviar correo (Mailpit)",
+        "type": "n8n-nodes-base.emailSend",
+        "typeVersion": 2.1,
+        "position": [
+          520,
+          -100
+        ],
+        "credentials": {
+          "smtp": {
+            "id": "SefelSmtp0000001",
+            "name": "Mailpit (buzón de pruebas)"
+          }
+        },
+        "parameters": {
+          "fromEmail": "SEFEL <notificaciones@sefel.test>",
+          "toEmail": "={{ $json.para }}",
+          "subject": "={{ $json.asunto }}",
+          "emailFormat": "text",
+          "text": "={{ $json.texto }}",
+          "options": {
+            "appendAttribution": false
+          }
+        }
+      },
+      {
+        "id": "a1b2c3d4-0001-4000-8000-000000000004",
+        "name": "WhatsApp (simulado)",
+        "type": "n8n-nodes-base.code",
+        "typeVersion": 2,
+        "position": [
+          260,
+          120
+        ],
+        "parameters": {
+          "jsCode": "// WhatsApp Business API requiere una cuenta aprobada por Meta (CC-33):\n// el mensaje se arma igual que el real y queda registrado en la ejecución.\nconst p = $input.first().json.body;\nif (!p.cliente_tel) return [];\nreturn [{ json: {\n  canal: 'whatsapp', simulado: true, telefono: p.cliente_tel,\n  texto: 'SEFEL: su solicitud ' + p.codigo + ' está ' + p.estado_texto + '.' + (p.mensaje ? ' ' + p.mensaje : ''),\n} }];"
+        }
+      }
+    ],
+    "connections": {
+      "Webhook": {
+        "main": [
+          [
+            {
+              "node": "Preparar correos",
+              "type": "main",
+              "index": 0
+            },
+            {
+              "node": "WhatsApp (simulado)",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Preparar correos": {
+        "main": [
+          [
+            {
+              "node": "Enviar correo (Mailpit)",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      }
+    },
+    "pinData": {},
+    "versionId": "c1d2e3f4-0001-4000-8000-000000000002"
+  }
+]

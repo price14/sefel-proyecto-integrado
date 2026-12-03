@@ -1,0 +1,61 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { font-size: 16px; }
+  body { @apply bg-fondo font-texto text-texto leading-normal; }
+  h1, h2, h3, h4 { @apply font-titulo text-carbon leading-tight; }
+  h1 { @apply text-[1.65rem] nav:text-[2rem] font-bold; }
+  h2 { @apply text-2xl font-semibold mb-3; }
+  h3 { @apply text-lg font-semibold; }
+  a { @apply text-carbon-2; }
+  :focus-visible { outline: 3px solid #C62828; outline-offset: 2px; }
+  label { @apply block font-semibold mb-1 text-carbon; }
+  input[type=text], input[type=email], input[type=tel], input[type=date], input[type=password], input[type=number], input[type=search], select, textarea {
+    @apply w-full min-h-[44px] px-3 py-2 border-2 border-acero rounded-sefel bg-white text-texto;
+  }
+  input:focus, select:focus, textarea:focus { @apply border-carbon-2; outline: 3px solid #E9B3B3; }
+  textarea { @apply min-h-[110px] resize-y; }
+}
+
+@layer components {
+  .btn { @apply inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2 rounded-sefel border-2 border-transparent font-semibold no-underline cursor-pointer transition-colors disabled:opacity-50 disabled:cursor-not-allowed; }
+  .btn-p { @apply btn bg-sefel text-white hover:bg-sefel-osc; }
+  .btn-s { @apply btn bg-white text-carbon border-carbon hover:bg-carbon hover:text-white; }
+  .btn-t { @apply btn bg-carbon text-white hover:bg-carbon-2; }
+  .btn-sm { @apply px-3 py-1 text-sm; }
+  .card { @apply bg-white rounded-sefel shadow-suave p-5; }
+  .wrap { @apply max-w-sitio mx-auto px-4 py-6; }
+  .ayuda { @apply text-sm text-[#595959] mt-1; }
+  .campo { @apply mb-4; }
+  .campo-err input, .campo-err select, .campo-err textarea { @apply border-error bg-[#FFF5F4]; }
+  .msg-err { @apply text-error text-sm mt-1; }
+  .req { @apply text-error; }
+  .aviso { @apply bg-[#FBEAEA] border-l-[5px] border-sefel px-4 py-3 rounded-md text-[#4A1010]; }
+  .ok-box { @apply bg-[#E6F4EA] border-l-[5px] border-ok px-4 py-3 rounded-md text-[#124D20]; }
+  .err-box { @apply bg-[#FDECEA] border-l-[5px] border-error px-4 py-3 rounded-md text-[#7A1812]; }
+  .chip { @apply min-h-[44px] px-4 py-2 rounded-full border-2 border-acero bg-white text-carbon cursor-pointer; }
+  .chip-on { @apply bg-carbon text-white border-carbon; }
+  .badge { @apply inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold bg-acero-claro text-carbon; }
+  .st { @apply inline-block px-2.5 py-0.5 rounded-full text-xs font-bold whitespace-nowrap; }
+  .st-RECIBIDA { @apply bg-acero-claro text-texto; }
+  .st-EN_EVALUACION { @apply bg-[#D9D9D9] text-carbon; }
+  .st-REQUIERE_INFO { @apply bg-[#FFF1C9] text-[#6B4A00]; }
+  .st-COTIZADA { @apply bg-carbon text-white; }
+  .st-ACEPTADA { @apply bg-[#D3EEDA] text-[#124D20]; }
+  .st-RECHAZADA { @apply bg-[#F9D6D3] text-[#7A1812]; }
+  .tabla { @apply w-full border-collapse bg-white rounded-sefel overflow-hidden shadow-suave; }
+  .tabla th { @apply bg-carbon text-white font-semibold text-left px-3 py-2.5 text-sm; }
+  .tabla td { @apply px-3 py-2.5 text-sm border-b border-acero-claro text-left; }
+}
+
+/* Tabla responsiva: en pantallas angostas cada fila se muestra como tarjeta. */
+@media (max-width: 899px) {
+  .tabla-resp thead { display: none; }
+  .tabla-resp, .tabla-resp tbody, .tabla-resp tr, .tabla-resp td { display: block; width: 100%; }
+  .tabla-resp { box-shadow: none; background: transparent; }
+  .tabla-resp tr { margin-bottom: 10px; border-radius: 8px; box-shadow: 0 2px 8px rgba(23,23,23,.14); background: #fff; padding: 6px 0; }
+  .tabla-resp td { border: 0; padding: 4px 12px; }
+  .tabla-resp td::before { content: attr(data-l) ": "; font-weight: 600; color: #171717; }
+}

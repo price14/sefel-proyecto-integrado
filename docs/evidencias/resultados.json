@@ -1,0 +1,253 @@
+{
+  "fecha": "2026-12-03T03:41:37.027Z",
+  "base": "http://localhost:8080",
+  "aprobadas": 35,
+  "total": 35,
+  "resultados": [
+    {
+      "id": "E-01",
+      "titulo": "Inicio con logotipo, eslogan, servicios y llamado a la acción",
+      "resultado": "Funciona",
+      "detalle": "",
+      "ms": 267
+    },
+    {
+      "id": "E-02",
+      "titulo": "Catálogo de 6 líneas con acceso a «Solicitar evaluación»",
+      "resultado": "Funciona",
+      "detalle": "6 líneas; el enlace preselecciona el servicio en el formulario",
+      "ms": 100
+    },
+    {
+      "id": "E-03",
+      "titulo": "Quiénes somos con los 4 pasos de trabajo",
+      "resultado": "Funciona",
+      "detalle": "",
+      "ms": 104
+    },
+    {
+      "id": "E-04",
+      "titulo": "Contacto con cobertura Biobío y Ñuble",
+      "resultado": "Funciona",
+      "detalle": "",
+      "ms": 50
+    },
+    {
+      "id": "E-05",
+      "titulo": "Botón flotante de WhatsApp en todas las vistas públicas",
+      "resultado": "Funciona",
+      "detalle": "visible en 7 vistas; abre wa.me (número de demostración)",
+      "ms": 257
+    },
+    {
+      "id": "E-06",
+      "titulo": "Portafolio filtrado por categoría",
+      "resultado": "Funciona",
+      "detalle": "1 obra(s) de «Obras civiles»",
+      "ms": 532
+    },
+    {
+      "id": "E-07",
+      "titulo": "Paso 1 con campos vacíos: errores junto a cada campo",
+      "resultado": "Funciona",
+      "detalle": "4 campos marcados en rojo; no avanza",
+      "ms": 124
+    },
+    {
+      "id": "E-08",
+      "titulo": "RUT con dígito verificador incorrecto y correo inválido (cliente y servidor)",
+      "resultado": "Funciona",
+      "detalle": "mensajes por campo; la API responde 400 con errores de RUT y correo",
+      "ms": 104
+    },
+    {
+      "id": "E-09",
+      "titulo": "Datos válidos: pasa al paso 2 y conserva lo ingresado",
+      "resultado": "Funciona",
+      "detalle": "",
+      "ms": 252
+    },
+    {
+      "id": "E-10",
+      "titulo": "Descripción de menos de 30 caracteres bloquea el envío",
+      "resultado": "Funciona",
+      "detalle": "mínimo 30 (29 rechaza) y máximo 3000 caracteres",
+      "ms": 211
+    },
+    {
+      "id": "E-11",
+      "titulo": "Adjuntos: ejecutable renombrado, más de 10 MB y más de 5 archivos son rechazados",
+      "resultado": "Funciona",
+      "detalle": "rechazos en el navegador y en el servidor (400); PDF y PNG válidos aceptados",
+      "ms": 1289
+    },
+    {
+      "id": "E-12",
+      "titulo": "Consentimiento obligatorio y resumen de la Ley 19.628",
+      "resultado": "Funciona",
+      "detalle": "",
+      "ms": 216
+    },
+    {
+      "id": "E-13",
+      "titulo": "Envío válido: confirmación con código único y registro en la base de datos",
+      "resultado": "Funciona",
+      "detalle": "SEF-JZ2C4C guardado en MySQL con estado Recibida (id 7)",
+      "ms": 314
+    },
+    {
+      "id": "E-14",
+      "titulo": "Botón «Copiar código»",
+      "resultado": "Funciona",
+      "detalle": "",
+      "ms": 85
+    },
+    {
+      "id": "E-15",
+      "titulo": "Notificaciones: correo al cliente, alerta interna y WhatsApp simulado",
+      "resultado": "Funciona",
+      "detalle": "2 correo(s) en Mailpit vía n8n; WhatsApp simulado registrado",
+      "ms": 4169
+    },
+    {
+      "id": "E-16",
+      "titulo": "Consulta con código inexistente o con formato inválido",
+      "resultado": "Funciona",
+      "detalle": "",
+      "ms": 172
+    },
+    {
+      "id": "E-17",
+      "titulo": "Consulta del código recién creado sin datos personales",
+      "resultado": "Funciona",
+      "detalle": "la página y la respuesta de la API no incluyen RUT, nombre, correo ni teléfono",
+      "ms": 135
+    },
+    {
+      "id": "E-18",
+      "titulo": "Consulta de una solicitud cotizada muestra la vigencia",
+      "resultado": "Funciona",
+      "detalle": "demo SEF-CTZA25",
+      "ms": 122
+    },
+    {
+      "id": "E-19",
+      "titulo": "Documento PDF de SEFEL descargable solo con el código correcto",
+      "resultado": "Funciona",
+      "detalle": "descargado «Cotizacion_SEF-CTZA25.pdf»; con otro código responde 404",
+      "ms": 225
+    },
+    {
+      "id": "E-20",
+      "titulo": "Panel y detalle sin sesión: acceso bloqueado (API 401)",
+      "resultado": "Funciona",
+      "detalle": "",
+      "ms": 57
+    },
+    {
+      "id": "E-21",
+      "titulo": "Inicio de sesión con cuenta válida; el rol aparece en pantalla",
+      "resultado": "Funciona",
+      "detalle": "tras el login vuelve a la página solicitada; rol ADMINISTRADOR visible",
+      "ms": 764
+    },
+    {
+      "id": "E-22",
+      "titulo": "Cinco credenciales incorrectas: mensaje genérico y bloqueo de 15 minutos",
+      "resultado": "Funciona",
+      "detalle": "4 × «Credenciales inválidas» y bloqueo (HTTP 423) al quinto; guardado en la base de datos",
+      "ms": 2337
+    },
+    {
+      "id": "E-23",
+      "titulo": "Listado filtrado por estado, tipo y fecha",
+      "resultado": "Funciona",
+      "detalle": "estado, tipo de servicio y rango de fechas",
+      "ms": 2006
+    },
+    {
+      "id": "E-24",
+      "titulo": "Resumen por estado coherente con el listado",
+      "resultado": "Funciona",
+      "detalle": "total 7; conteos por estado = listado filtrado",
+      "ms": 399
+    },
+    {
+      "id": "E-25",
+      "titulo": "Detalle del folio enviado coincide con lo ingresado; adjuntos descargables",
+      "resultado": "Funciona",
+      "detalle": "servicio, comuna y descripción coinciden; plano descargado (nombre saneado)",
+      "ms": 569
+    },
+    {
+      "id": "E-26",
+      "titulo": "Cambio a «En evaluación» con mensaje; persiste tras recargar",
+      "resultado": "Funciona",
+      "detalle": "guardado en MySQL; historial con fecha, hora y usuario",
+      "ms": 547
+    },
+    {
+      "id": "E-27",
+      "titulo": "Transición no permitida (Recibida → Cotizada) se rechaza",
+      "resultado": "Funciona",
+      "detalle": "API 409 «No se permite pasar de RECIBIDA a COTIZADA»; la interfaz solo ofrece En evaluación / Rechazada",
+      "ms": 597
+    },
+    {
+      "id": "E-28",
+      "titulo": "El Administrador no puede cotizar (opción deshabilitada y API 403)",
+      "resultado": "Funciona",
+      "detalle": "opción «Cotizada (requiere Gerencia)» deshabilitada; API 403",
+      "ms": 786
+    },
+    {
+      "id": "E-29",
+      "titulo": "Gerencia cotiza y se guarda la vigencia de 30 días",
+      "resultado": "Funciona",
+      "detalle": "vigencia hasta 2027-01-02",
+      "ms": 1049
+    },
+    {
+      "id": "E-30",
+      "titulo": "Documento PDF de SEFEL: se guarda; otros formatos se rechazan",
+      "resultado": "Funciona",
+      "detalle": "PNG rechazado; PDF guardado y visible en la consulta pública",
+      "ms": 216
+    },
+    {
+      "id": "E-31",
+      "titulo": "CMS: campos obligatorios vacíos no guardan; datos válidos sí",
+      "resultado": "Funciona",
+      "detalle": "",
+      "ms": 292
+    },
+    {
+      "id": "E-32",
+      "titulo": "Obra destacada aparece primera en la galería pública",
+      "resultado": "Funciona",
+      "detalle": "",
+      "ms": 285
+    },
+    {
+      "id": "E-33",
+      "titulo": "Ocultar una obra y reservar el nombre del cliente",
+      "resultado": "Funciona",
+      "detalle": "reserva: el nombre no se publica; oculta: no aparece en la galería",
+      "ms": 227
+    },
+    {
+      "id": "E-34",
+      "titulo": "Tras cerrar sesión, el detalle exige autenticación",
+      "resultado": "Funciona",
+      "detalle": "",
+      "ms": 115
+    },
+    {
+      "id": "E-35",
+      "titulo": "Sitio y formulario a 360 px sin desplazamiento horizontal",
+      "resultado": "Funciona",
+      "detalle": "8 vistas sin scroll horizontal; formulario enviado a 360 px",
+      "ms": 2783
+    }
+  ]
+}

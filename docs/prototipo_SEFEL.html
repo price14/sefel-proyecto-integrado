@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SEFEL Ingeniería & Construcción – Prototipo interactivo</title>
+<style>
+:root{
+  --azul:#171717; --azul-2:#2E2E2E; --acero:#8A8A8A; --acero-claro:#E6E6E6; --fondo:#F5F5F5; --blanco:#FFFFFF;
+  --acento:#C62828; --acento-osc:#9E1F1F; --ok:#1E7B34; --error:#B3261E; --aviso:#8A5A00; --texto:#1A1A1A;
+  --radio:8px; --sombra:0 2px 8px rgba(23,23,23,.14);
+  --f-titulo:'Poppins','Segoe UI',Arial,sans-serif; --f-texto:'Segoe UI',Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--f-texto);color:var(--texto);background:var(--fondo);line-height:1.5;font-size:16px}
+h1,h2,h3{font-family:var(--f-titulo);color:var(--azul);line-height:1.2}
+h1{font-size:2rem} h2{font-size:1.5rem;margin-bottom:.75rem} h3{font-size:1.1rem}
+a{color:var(--azul-2)}
+:focus-visible{outline:3px solid var(--acento);outline-offset:2px}
+.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:#fff;padding:8px;z-index:99}
+/* Navegación */
+.topbar{background:var(--azul);color:#fff;position:sticky;top:0;z-index:20}
+.topbar .in{max-width:1120px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;gap:16px}
+.marca{font-family:var(--f-titulo);font-weight:700;font-size:1.25rem;letter-spacing:.5px;color:#fff;text-decoration:none;display:flex;align-items:center;gap:8px;cursor:pointer}
+.marca i{display:inline-block;width:14px;height:28px;background:var(--acento);transform:skewX(-12deg)}
+.marca small{display:block;font-size:.62rem;font-weight:400;letter-spacing:1px;opacity:.85}
+nav{margin-left:auto;display:flex;gap:4px;align-items:center}
+nav a,nav button.lnk{color:#fff;text-decoration:none;white-space:nowrap;font-size:.95rem;padding:10px 9px;border-radius:var(--radio);background:none;border:0;font:inherit;cursor:pointer;min-height:44px}
+nav a:hover,nav button.lnk:hover,nav a.act{background:rgba(255,255,255,.14)}
+.burger{display:none;margin-left:auto;background:none;border:2px solid #fff;color:#fff;border-radius:var(--radio);width:44px;height:44px;font-size:1.3rem;cursor:pointer}
+/* Botones */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 20px;border-radius:var(--radio);border:2px solid transparent;font:600 1rem var(--f-texto);cursor:pointer;text-decoration:none;transition:.15s}
+.btn-p{background:var(--acento);color:#fff}.btn-p:hover{background:var(--acento-osc);color:#fff}
+.btn-s{background:#fff;color:var(--azul);border-color:var(--azul)}.btn-s:hover{background:var(--azul);color:#fff}
+.btn-t{background:var(--azul);color:#fff}.btn-t:hover{background:var(--azul-2)}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.btn-sm{min-height:44px;padding:6px 12px;font-size:.9rem}
+/* Layout */
+.wrap{max-width:1120px;margin:0 auto;padding:24px 16px}
+.view{display:none}.view.on{display:block}
+.hero{background:linear-gradient(120deg,var(--azul) 0%,var(--azul-2) 60%,#3A3A3A 100%);color:#fff;padding:56px 16px}
+.hero .in{max-width:1120px;margin:0 auto}
+.hero h1{color:#fff;font-size:2.4rem;max-width:720px}
+.hero p{max-width:620px;margin:16px 0 24px;font-size:1.1rem;opacity:.95}
+.hero .btns{display:flex;gap:12px;flex-wrap:wrap}
+.grid{display:grid;gap:16px}.g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:repeat(2,1fr)}
+.card{background:#fff;border-radius:var(--radio);box-shadow:var(--sombra);padding:20px}
+.card .ico{width:44px;height:44px;border-radius:50%;background:#FBE4E4;display:flex;align-items:center;justify-content:center;margin-bottom:12px}
+.card .ico svg{width:24px;height:24px;stroke:var(--acento-osc);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.card p{color:#404040;font-size:.95rem}
+.obra .foto{height:150px;border-radius:6px;margin-bottom:12px;background:repeating-linear-gradient(135deg,#DADADA,#DADADA 12px,#E6E6E6 12px,#E6E6E6 24px);display:flex;align-items:center;justify-content:center;color:#595959;font-size:.8rem;text-align:center;padding:8px}
+.badge{display:inline-block;padding:2px 10px;border-radius:999px;font-size:.78rem;font-weight:600;background:var(--acero-claro);color:var(--azul)}
+.badge.dest{background:#FBE4E4;color:#7A1515}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.chip{min-height:44px;padding:8px 14px;border-radius:999px;border:2px solid var(--acero);background:#fff;font:inherit;cursor:pointer;color:var(--azul)}
+.chip.on{background:var(--azul);color:#fff;border-color:var(--azul)}
+/* Formularios */
+.form{background:#fff;border-radius:var(--radio);box-shadow:var(--sombra);padding:24px;max-width:760px;margin:0 auto}
+.fila{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.campo{margin-bottom:16px}
+label{display:block;font-weight:600;margin-bottom:4px;color:var(--azul)}
+label .req{color:var(--error)}
+input[type=text],input[type=email],input[type=tel],input[type=date],input[type=password],select,textarea{width:100%;min-height:44px;padding:10px 12px;border:2px solid #8A8A8A;border-radius:var(--radio);font:inherit;background:#fff;color:var(--texto)}
+textarea{min-height:110px;resize:vertical}
+input:focus,select:focus,textarea:focus{border-color:var(--azul-2);outline:3px solid #E9B3B3}
+.campo.err input,.campo.err select,.campo.err textarea{border-color:var(--error);background:#FFF5F4}
+.campo.okc input,.campo.okc select,.campo.okc textarea{border-color:var(--ok)}
+.msg-err{color:var(--error);font-size:.85rem;margin-top:4px;display:none}.campo.err .msg-err{display:block}
+.ayuda{color:var(--acero);font-size:.85rem;margin-top:4px}
+.pasos{display:flex;gap:8px;margin-bottom:20px;align-items:center}
+.paso{flex:1;height:8px;border-radius:4px;background:var(--acero-claro)}.paso.on{background:var(--acento)}
+.pasos span{font-size:.85rem;color:var(--acero);white-space:nowrap}
+.aviso{background:#FBEAEA;border-left:5px solid var(--acento);padding:12px 16px;border-radius:6px;margin-bottom:16px;color:#4A1010}
+.ok-box{background:#E6F4EA;border-left:5px solid var(--ok);padding:12px 16px;border-radius:6px;color:#124D20}
+.err-box{background:#FDECEA;border-left:5px solid var(--error);padding:12px 16px;border-radius:6px;color:#7A1812}
+.codigo{font-family:var(--f-titulo);font-size:2.2rem;letter-spacing:3px;color:var(--azul);background:var(--fondo);border:2px dashed var(--acero);border-radius:var(--radio);padding:12px 20px;display:inline-block;margin:12px 0}
+.archivos li{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 12px;background:var(--fondo);border-radius:6px;margin-top:6px;list-style:none;font-size:.9rem}
+.archivos button{background:none;border:0;color:var(--error);cursor:pointer;min-height:44px;min-width:44px;font-size:1rem}
+.acciones{display:flex;gap:12px;justify-content:space-between;flex-wrap:wrap;margin-top:8px}
+/* Panel */
+.panelbar{background:#fff;border-bottom:1px solid var(--acero-claro)}
+.panelbar .in{max-width:1120px;margin:0 auto;padding:10px 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.rolpill{background:var(--azul);color:#fff;border-radius:999px;padding:4px 12px;font-size:.8rem}
+.kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-bottom:16px}
+.kpi{background:#fff;border-radius:var(--radio);box-shadow:var(--sombra);padding:12px;text-align:center;border-top:4px solid var(--acero)}
+.kpi b{display:block;font:700 1.6rem var(--f-titulo);color:var(--azul)}.kpi span{font-size:.78rem;color:var(--acero)}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:var(--radio);overflow:hidden;box-shadow:var(--sombra)}
+th,td{padding:10px 12px;text-align:left;font-size:.92rem;border-bottom:1px solid var(--acero-claro)}
+th{background:var(--azul);color:#fff;font-weight:600}
+tr.fila-click{cursor:pointer}tr.fila-click:hover{background:#F0F0F0}
+.st{display:inline-block;padding:2px 10px;border-radius:999px;font-size:.78rem;font-weight:700}
+.st-RECIBIDA{background:#E6E6E6;color:#1A1A1A}.st-EN_EVALUACION{background:#D9D9D9;color:#171717}.st-REQUIERE_INFO{background:#FFF1C9;color:#6B4A00}
+.st-COTIZADA{background:#171717;color:#FFFFFF}.st-ACEPTADA{background:#D3EEDA;color:#124D20}.st-RECHAZADA{background:#F9D6D3;color:#7A1812}
+.toolbar{display:flex;gap:12px;margin-bottom:12px;flex-wrap:wrap;align-items:end}.toolbar .campo{margin:0;min-width:180px}
+.tl{border-left:3px solid var(--acero-claro);margin-left:8px;padding-left:16px}.tl li{list-style:none;margin-bottom:12px;position:relative}
+.tl li::before{content:"";position:absolute;left:-23px;top:6px;width:11px;height:11px;border-radius:50%;background:var(--acento)}
+.tl small{color:var(--acero)}
+.vig{display:flex;align-items:center;gap:8px;padding:10px 14px;border-radius:6px;font-weight:600}
+.vig.ok{background:#E6F4EA;color:#124D20}.vig.warn{background:#FFF1C9;color:#6B4A00}.vig.bad{background:#FDECEA;color:#7A1812}
+.wa-fab{position:fixed;right:16px;bottom:16px;z-index:30;background:#1E7B34;color:#fff;border-radius:999px;padding:12px 18px;text-decoration:none;font-weight:700;box-shadow:0 4px 12px rgba(0,0,0,.3);min-height:48px;display:flex;align-items:center;gap:8px}
+.wa-fab:hover{background:#155D26}
+main{padding-bottom:64px}
+footer{background:var(--azul);color:#D9D9D9;padding:24px 16px;margin-top:32px;font-size:.9rem}
+footer .in{max-width:1120px;margin:0 auto;display:flex;gap:24px;flex-wrap:wrap;justify-content:space-between}
+.toast{position:fixed;left:50%;bottom:76px;transform:translateX(-50%);background:var(--azul);color:#fff;padding:10px 18px;border-radius:var(--radio);z-index:50;display:none}
+.nota-proto{background:#171717;color:#fff;text-align:center;font-size:.78rem;padding:4px}
+/* Responsive */
+@media (max-width:1023px){.g3{grid-template-columns:repeat(2,1fr)}.kpis{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:899px){
+  h1,.hero h1{font-size:1.65rem}.g3,.g2,.fila{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,1fr)}
+  .burger{display:block}nav{display:none;position:absolute;left:0;right:0;top:100%;background:var(--azul);flex-direction:column;align-items:stretch;padding:8px 16px 16px}nav.open{display:flex}
+  .hero{padding:36px 16px}.form{padding:16px}.codigo{font-size:1.6rem}
+  table.resp thead{display:none}table.resp,table.resp tbody,table.resp tr,table.resp td{display:block;width:100%}
+  table.resp tr{margin-bottom:10px;border-radius:var(--radio);box-shadow:var(--sombra);background:#fff;padding:6px 0}
+  table.resp td{border:0;padding:4px 12px}table.resp td::before{content:attr(data-l)": ";font-weight:600;color:var(--azul)}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#app">Saltar al contenido</a>
+<div class="nota-proto">Prototipo interactivo – Informe 2 Proyecto Integrado INACAP · datos de demostración · no corresponde al sistema en producción</div>
+<header class="topbar" id="topbar"><div class="in">
+  <a class="marca" onclick="go('inicio')" tabindex="0" role="link" aria-label="SEFEL inicio"><i></i><span>SEFEL<small>INGENIERÍA & CONSTRUCCIÓN</small></span></a>
+  <button class="burger" aria-label="Abrir menú" aria-expanded="false" onclick="toggleMenu()">☰</button>
+  <nav id="nav" aria-label="Principal">
+    <a href="#inicio" data-nav="inicio">Inicio</a><a href="#servicios" data-nav="servicios">Servicios</a>
+    <a href="#portafolio" data-nav="portafolio">Portafolio</a><a href="#nosotros" data-nav="nosotros">Quiénes somos</a>
+    <a href="#contacto" data-nav="contacto">Contacto</a><a href="#estado" data-nav="estado">Consultar estado</a>
+    <a class="btn btn-p btn-sm" href="#solicitud">Solicitar evaluación</a>
+    <button class="lnk" onclick="go('login')" style="opacity:.8">Acceso interno</button>
+  </nav>
+</div></header>
+
+<main id="app">
+<!-- P-01 INICIO -->
+<section class="view" data-view="inicio" aria-labelledby="t-inicio">
+  <div class="hero"><div class="in">
+    <h1 id="t-inicio">Soluciones metálicas, obras civiles y mantenimiento industrial en Biobío y Ñuble</h1>
+    <p>Diseñamos, fabricamos y montamos estructuras y damos continuidad operacional a su planta. Cuéntenos su requerimiento y evaluamos su caso.</p>
+    <div class="btns"><a class="btn btn-p" href="#solicitud">Solicitar evaluación de servicio</a><a class="btn btn-s" href="#servicios">Ver servicios</a></div>
+  </div></div>
+  <div class="wrap"><h2>Servicios destacados</h2><div class="grid g3" id="serv-dest"></div>
+    <p style="margin-top:16px"><a href="#servicios">Ver las 6 líneas de servicio →</a></p></div>
+</section>
+<!-- P-02 SERVICIOS -->
+<section class="view" data-view="servicios"><div class="wrap"><h1>Nuestros servicios</h1><p class="ayuda" style="margin:8px 0 20px">Todos los trabajos requieren evaluación técnica previa. No existen precios fijos.</p><div class="grid g3" id="serv-all"></div></div></section>
+<!-- P-03 PORTAFOLIO -->
+<section class="view" data-view="portafolio"><div class="wrap"><h1>Portafolio de obras</h1><p class="ayuda" style="margin:8px 0 16px">Fotografías reales de proyectos ejecutados (a proveer por SEFEL).</p><div class="chips" id="chips" role="group" aria-label="Filtrar por categoría"></div><div class="grid g3" id="obras"></div></div></section>
+<!-- P-04 NOSOTROS -->
+<section class="view" data-view="nosotros"><div class="wrap"><h1>Quiénes somos</h1>
+  <p style="font-size:1.15rem;max-width:760px;margin:12px 0 4px"><b>Resolvemos problemas técnicos de empresas e instituciones en Biobío y Ñuble, desde la primera visita hasta la entrega.</b></p>
+  <p class="ayuda" style="max-width:760px">Empresa familiar fundada en 2022 por dos hermanos en Coelemu. Cada proyecto se evalúa con un equipo técnico antes de cotizar.</p>
+  <h2 style="margin:24px 0 10px;font-size:1.25rem">Cómo trabajamos</h2>
+  <div class="grid g2">
+   <div class="card"><h3>1. Usted nos cuenta su necesidad</h3><p>Envíe su solicitud con la descripción y los planos que tenga. Recibirá un código para seguirla.</p></div>
+   <div class="card"><h3>2. Evaluamos en terreno o en gabinete</h3><p>Revisamos los antecedentes y le pedimos más información si hace falta.</p></div>
+   <div class="card"><h3>3. Le enviamos la cotización</h3><p>Los presupuestos los autoriza uno de los dueños y llegan con su fecha de vigencia.</p></div>
+   <div class="card"><h3>4. Ejecutamos con seguridad</h3><p>Trabajamos con responsabilidad, cumplimiento y cercanía con el cliente.</p></div></div>
+  <div class="card" style="margin-top:16px"><h3>Nuestra misión</h3><p>Entregar soluciones de ingeniería, construcción y mantenimiento que resuelvan requerimientos técnicos con calidad, seguridad y cumplimiento.</p></div>
+  <p style="margin-top:20px"><a class="btn btn-p" href="#solicitud" data-nav="solicitud">Solicitar evaluación</a></p></div></section>
+<!-- P-05 CONTACTO -->
+<section class="view" data-view="contacto"><div class="wrap"><h1>Contacto</h1><div class="card" style="margin-top:16px;max-width:640px">
+  <p><b>Dirección:</b> José Matus 552, Coelemu, Región de Ñuble</p><p><b>Cobertura:</b> Biobío y Ñuble; otras regiones según magnitud del trabajo</p>
+  <p><b>Correo:</b> contacto@sefel.example (dato de demostración)</p><p><b>WhatsApp:</b> botón verde disponible en todas las páginas</p>
+  <p style="margin-top:16px"><a class="btn btn-p" href="#solicitud">Solicitar evaluación de servicio</a></p></div></div></section>
+
+<!-- P-06/P-07 SOLICITUD -->
+<section class="view" data-view="solicitud"><div class="wrap">
+  <h1 style="text-align:center;margin-bottom:6px">Solicitar evaluación de servicio</h1>
+  <p class="ayuda" style="text-align:center;margin-bottom:20px">Su solicitud inicia el proceso de evaluación técnica y cotización. Le entregaremos un código de seguimiento.</p>
+  <form class="form" id="form-sol" novalidate>
+    <div class="pasos" aria-label="Progreso"><div class="paso on" id="p1"></div><div class="paso" id="p2"></div><span id="ptxt">Paso 1 de 2</span></div>
+    <div id="paso-1">
+      <div class="fila">
+        <div class="campo"><label for="nombre">Nombre o razón social <span class="req">*</span></label><input id="nombre" type="text" autocomplete="organization"><div class="msg-err">Ingrese nombre o razón social</div></div>
+        <div class="campo"><label for="rut">RUT <span class="req">*</span></label><input id="rut" type="text" inputmode="text" placeholder="12.345.678-5"><div class="msg-err">RUT inválido, verifique el formato</div></div>
+      </div>
+      <div class="fila">
+        <div class="campo"><label for="email">Correo electrónico <span class="req">*</span></label><input id="email" type="email" autocomplete="email"><div class="msg-err">Correo electrónico inválido</div></div>
+        <div class="campo"><label for="tel">Teléfono <span class="req">*</span></label><input id="tel" type="tel" placeholder="+56 9 1234 5678" autocomplete="tel"><div class="msg-err">Teléfono inválido</div></div>
+      </div>
+      <div class="campo"><label for="rsocial">Giro / razón social de la empresa (opcional)</label><input id="rsocial" type="text"><div class="ayuda">Complete si solicita a nombre de una empresa.</div></div>
+      <div class="acciones"><span></span><button type="button" class="btn btn-t" id="sig">Siguiente →</button></div>
+    </div>
+    <div id="paso-2" style="display:none">
+      <div class="fila">
+        <div class="campo"><label for="tipo">Tipo de servicio <span class="req">*</span></label><select id="tipo"><option value="">Seleccione…</option></select><div class="msg-err">Seleccione un tipo de servicio</div></div>
+        <div class="campo"><label for="urg">Urgencia <span class="req">*</span></label><select id="urg"><option value="">Seleccione…</option><option value="NORMAL">Normal</option><option value="URGENTE">Urgente</option><option value="MUY_URGENTE">Muy urgente</option></select><div class="msg-err">Seleccione la urgencia</div></div>
+      </div>
+      <div class="campo"><label for="desc">Descripción del requerimiento <span class="req">*</span></label><textarea id="desc" placeholder="Describa la estructura a fabricar, materiales preferidos y condiciones del terreno"></textarea><div class="ayuda"><span id="cnt">0</span> / mínimo 30 caracteres</div><div class="msg-err">La descripción requiere mínimo 30 caracteres</div></div>
+      <div class="fila">
+        <div class="campo"><label for="ubic">Ubicación de la obra</label><input id="ubic" type="text" placeholder="Comuna / dirección"></div>
+        <div class="campo"><label for="fecha">Fecha estimada</label><input id="fecha" type="date"></div>
+      </div>
+      <div class="campo" id="c-arch"><label for="arch">Archivos técnicos (PDF, JPG, PNG, DWG · máx. 5 · 10 MB c/u)</label><input id="arch" type="file" multiple accept=".pdf,.jpg,.jpeg,.png,.dwg"><div class="msg-err" id="e-arch"></div><ul class="archivos" id="lista-arch"></ul></div>
+      <div class="campo" id="c-cons"><label style="display:flex;gap:10px;align-items:flex-start;font-weight:400"><input type="checkbox" id="cons" style="width:22px;height:22px;margin-top:2px"><span>Acepto la <a href="#contacto">política de privacidad</a> y el tratamiento de mis datos para evaluar mi solicitud (<a href="#" id="ley-ver" aria-expanded="false" aria-controls="ley-res">Ley 19.628, ver resumen</a>). <span class="req">*</span></span></label>
+        <div id="ley-res" class="aviso" style="display:none;margin-top:8px;font-size:.88rem" role="note"><b>La Ley 19.628 en simple:</b> protege sus datos personales. SEFEL solo usará sus datos para evaluar y responder su solicitud. Usted puede pedir en cualquier momento que le informen qué datos tienen, que los corrijan o que los eliminen, escribiendo al correo de contacto del sitio. SEFEL no entrega sus datos a terceros ajenos a la evaluación.</div><div class="msg-err">Debe aceptar la política de privacidad</div></div>
+      <div class="acciones"><button type="button" class="btn btn-s" id="atras">← Volver</button><button type="submit" class="btn btn-p" id="enviar">Enviar solicitud</button></div>
+    </div>
+  </form>
+</div></section>
+<!-- P-08 CONFIRMACIÓN -->
+<section class="view" data-view="confirmacion"><div class="wrap"><div class="form" style="text-align:center">
+  <div class="ok-box" style="text-align:left"><b>Solicitud registrada correctamente.</b> Enviamos el código y un resumen a su correo.</div>
+  <p style="margin-top:16px">Su código de seguimiento es:</p><div class="codigo" id="cod-ok">SEF-0000</div><br>
+  <button class="btn btn-s" id="copiar">Copiar código</button> <a class="btn btn-t" id="ver-estado" href="#estado">Consultar estado</a>
+  <p class="ayuda" style="margin-top:16px">Guarde este código: lo necesitará para consultar el avance de su solicitud.</p>
+</div></div></section>
+<!-- P-09 ESTADO -->
+<section class="view" data-view="estado"><div class="wrap"><div class="form">
+  <h1 style="font-size:1.6rem;margin-bottom:12px">Consultar estado de mi solicitud</h1>
+  <div class="campo"><label for="cod-in">Código de seguimiento</label><input id="cod-in" type="text" placeholder="SEF-0001" maxlength="12"><div class="msg-err" id="e-cod">Código no encontrado. Verifique el código e intente nuevamente.</div></div>
+  <button class="btn btn-t" id="consultar">Consultar</button>
+  <div id="res-estado" style="margin-top:20px"></div>
+</div></div></section>
+
+<!-- P-10 LOGIN -->
+<section class="view" data-view="login"><div class="wrap"><form class="form" id="form-login" style="max-width:440px" novalidate>
+  <h1 style="font-size:1.5rem;margin-bottom:12px">Acceso al panel interno</h1>
+  <div class="aviso" style="font-size:.85rem">Credenciales de demostración:<br>Administrador: admin@sefel.test / Admin#2026seg<br>Gerencia: gerencia@sefel.test / Gerencia#2026seg</div>
+  <div class="campo"><label for="l-mail">Correo</label><input id="l-mail" type="email" autocomplete="username"></div>
+  <div class="campo"><label for="l-pass">Contraseña</label><input id="l-pass" type="password" autocomplete="current-password"></div>
+  <div class="err-box" id="l-err" style="display:none;margin-bottom:12px"></div>
+  <button class="btn btn-t" type="submit" style="width:100%">Ingresar</button>
+</form></div></section>
+
+<!-- P-11 PANEL -->
+<section class="view" data-view="panel">
+  <div class="panelbar"><div class="in"><b>Panel interno</b><span class="rolpill" id="rol-pill"></span><span style="margin-left:auto"></span>
+    <button class="btn btn-s btn-sm" onclick="go('cms')">Gestionar portafolio</button><button class="btn btn-s btn-sm" onclick="logout()">Cerrar sesión</button></div></div>
+  <div class="wrap"><div class="kpis" id="kpis"></div>
+    <div class="toolbar"><div class="campo"><label for="f-estado">Estado</label><select id="f-estado"><option value="">Todos</option></select></div>
+      <div class="campo"><label for="f-tipo">Tipo de servicio</label><select id="f-tipo"><option value="">Todos</option></select></div></div>
+    <table class="resp"><thead><tr><th>Código</th><th>Cliente</th><th>Servicio</th><th>Urgencia</th><th>Fecha</th><th>Estado</th></tr></thead><tbody id="tbody"></tbody></table>
+    <div class="acciones" style="margin-top:12px;align-items:center"><span class="ayuda" id="pag-info"></span><span><button class="btn btn-s btn-sm" id="pg-prev">← Anterior</button> <button class="btn btn-s btn-sm" id="pg-next">Siguiente →</button></span></div>
+  </div>
+</section>
+<!-- P-12 DETALLE -->
+<section class="view" data-view="detalle"><div class="panelbar"><div class="in"><button class="btn btn-s btn-sm" onclick="go('panel')">← Volver al listado</button><span class="rolpill" id="rol-pill2"></span></div></div>
+  <div class="wrap" id="detalle-cont"></div></section>
+<!-- P-13 CMS -->
+<section class="view" data-view="cms"><div class="panelbar"><div class="in"><button class="btn btn-s btn-sm" onclick="go('panel')">← Volver al panel</button><b>Gestión de portafolio</b></div></div>
+  <div class="wrap"><div class="grid g2" style="align-items:start">
+    <form class="card" id="form-obra" novalidate><h3 style="margin-bottom:12px">Publicar nueva obra</h3>
+      <div class="campo"><label for="o-tit">Título</label><input id="o-tit" type="text"><div class="msg-err">Ingrese un título</div></div>
+      <div class="campo"><label for="o-cat">Categoría</label><select id="o-cat"></select></div>
+      <div class="campo"><label for="o-desc">Descripción breve</label><textarea id="o-desc" style="min-height:70px"></textarea></div>
+      <button class="btn btn-p" type="submit">Publicar obra</button></form>
+    <div><h3 style="margin-bottom:12px">Obras publicadas</h3><div id="cms-lista"></div></div></div></div></section>
+</main>
+
+<a class="wa-fab" href="#contacto" aria-label="Contactar por WhatsApp" onclick="toast('Demostración: aquí se abriría WhatsApp Business de SEFEL');return false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M21 12a9 9 0 1 1-3.6-7.2L21 3l-1.2 4.2A9 9 0 0 1 21 12z"/></svg>WhatsApp</a>
+<div class="toast" id="toast" role="status"></div>
+<footer><div class="in"><div><b>SEFEL Ingeniería & Construcción</b><br>José Matus 552, Coelemu · Región de Ñuble</div><div>Cobertura: Biobío y Ñuble<br>Datos personales protegidos según Ley 19.628</div></div></footer>
+
+<script>
+'use strict';
+/* ====== Datos de demostración ====== */
+const SERVICIOS=[
+ {n:'Estructuras metálicas',d:'Diseño, fabricación, modificación y montaje de estructuras metálicas a medida.',i:'<path d="M3 21V9l9-6 9 6v12M3 21h18M9 21v-7h6v7"/>'},
+ {n:'Construcción y obras civiles',d:'Galpones, pasarelas y ampliaciones para uso industrial y comercial.',i:'<path d="M2 20h20M5 20V8l7-4 7 4v12M9 20v-6h6v6"/>'},
+ {n:'Mantenimiento mecánico',d:'Mantenimiento preventivo y correctivo de equipos e instalaciones.',i:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/>'},
+ {n:'Mantenimiento eléctrico',d:'Instalaciones y mantenimiento eléctrico industrial.',i:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>'},
+ {n:'Fabricación especial',d:'Elementos a requerimiento, carros de arrastre y piezas especiales.',i:'<path d="M14 7l3-3 3 3-3 3M4 20l10-10 3 3L7 23z"/>'},
+ {n:'Apoyo industrial',d:'Apoyo en terreno a clientes con operación continua.',i:'<path d="M4 15a8 8 0 0 1 16 0M2 15h20v3H2zM12 3v4"/>'}];
+const CATS=['Estructuras metálicas','Obras civiles','Mantenimiento','Fabricación especial'];
+const ESTADOS={RECIBIDA:'Recibida',EN_EVALUACION:'En evaluación',REQUIERE_INFO:'Requiere información adicional',COTIZADA:'Cotizada',ACEPTADA:'Aceptada',RECHAZADA:'Rechazada'};
+const TRANS={RECIBIDA:['EN_EVALUACION','RECHAZADA'],EN_EVALUACION:['REQUIERE_INFO','COTIZADA','RECHAZADA'],REQUIERE_INFO:['EN_EVALUACION','RECHAZADA'],COTIZADA:['ACEPTADA','RECHAZADA','EN_EVALUACION'],ACEPTADA:[],RECHAZADA:[]};
+const USUARIOS={'admin@sefel.test':{p:'Admin#2026seg',rol:'ADMINISTRADOR',nombre:'Administrador'},'gerencia@sefel.test':{p:'Gerencia#2026seg',rol:'GERENCIA',nombre:'Sebastián'}};
+const dia=n=>{const d=new Date();d.setDate(d.getDate()+n);return d.toISOString()};
+let SOL=[
+ {id:1,codigo:'SEF-0001',estado:'EN_EVALUACION',tipo:'Estructuras metálicas',urg:'URGENTE',nombre:'Minera Ejemplo Ltda.',rut:'76.123.456-0',email:'compras@mineraejemplo.cl',tel:'+56 9 8765 4321',desc:'Fabricación y montaje de pasarela metálica de 12 metros para acceso peatonal a planta de proceso.',ubic:'Coelemu',creada:dia(-6),arch:[{n:'plano_pasarela.dwg',mime:'image/vnd.dwg',b:482000}],docs:[],hist:[{e:'RECIBIDA',u:'Sistema',t:dia(-6),m:''},{e:'EN_EVALUACION',u:'Administrador',t:dia(-5),m:'Coordinaremos visita a terreno esta semana.'}]},
+ {id:2,codigo:'SEF-0002',estado:'COTIZADA',tipo:'Construcción y obras civiles',urg:'NORMAL',nombre:'Constructora Biobío SpA',rut:'77.234.567-5',email:'contacto@cbiobio.cl',tel:'+56 9 1111 2222',desc:'Ampliación de galpón de 200 m2 con radier y cubierta metálica en terreno industrial.',ubic:'Chillán',creada:dia(-20),vig:dia(10),docs:[{n:'Cotizacion_SEF-0002.pdf',b:214000}],arch:[],hist:[{e:'RECIBIDA',u:'Sistema',t:dia(-20),m:''},{e:'EN_EVALUACION',u:'Administrador',t:dia(-18),m:''},{e:'COTIZADA',u:'Sebastián',t:dia(-20+0),m:'Cotización enviada a su correo.'}]},
+ {id:3,codigo:'SEF-0003',estado:'RECIBIDA',tipo:'Mantenimiento mecánico',urg:'MUY_URGENTE',nombre:'Pesquera del Sur S.A.',rut:'96.555.100-4',email:'mant@pesquerasur.cl',tel:'+56 9 5555 0000',desc:'Falla en transportador de planta de proceso, requiere reparación correctiva urgente en terreno.',ubic:'Coronel',creada:dia(-1),arch:[],hist:[{e:'RECIBIDA',u:'Sistema',t:dia(-1),m:''}]},
+ {id:4,codigo:'SEF-0004',estado:'REQUIERE_INFO',tipo:'Fabricación especial',urg:'NORMAL',nombre:'Juan Soto Pérez',rut:'12.345.678-5',email:'jsoto@mail.cl',tel:'+56 9 3333 4444',desc:'Carro de arrastre para transporte de materiales, capacidad 1,5 toneladas, ejes reforzados.',ubic:'Quillón',creada:dia(-9),arch:[],hist:[{e:'RECIBIDA',u:'Sistema',t:dia(-9),m:''},{e:'REQUIERE_INFO',u:'Administrador',t:dia(-7),m:'Necesitamos las medidas de la caja y el tipo de enganche.'}]},
+ {id:5,codigo:'SEF-0005',estado:'ACEPTADA',tipo:'Mantenimiento eléctrico',urg:'NORMAL',nombre:'Colegio San Pedro',rut:'65.432.100-K',email:'admin@colegiosp.cl',tel:'+56 9 7777 8888',desc:'Revisión y mantenimiento del tablero eléctrico general y circuitos de iluminación del gimnasio.',ubic:'Coelemu',creada:dia(-40),vig:dia(-10),arch:[],hist:[{e:'RECIBIDA',u:'Sistema',t:dia(-40),m:''},{e:'COTIZADA',u:'Sebastián',t:dia(-35),m:''},{e:'ACEPTADA',u:'Sebastián',t:dia(-30),m:'Gracias por confiar en SEFEL.'}]},
+ {id:6,codigo:'SEF-0006',estado:'RECHAZADA',tipo:'Apoyo industrial',urg:'NORMAL',nombre:'Taller Los Aromos',rut:'76.000.222-6',email:'taller@aromos.cl',tel:'+56 9 9999 1212',desc:'Solicitud de apoyo en terreno fuera de la zona de cobertura, requiere traslado a otra región.',ubic:'Punta Arenas',creada:dia(-15),arch:[],hist:[{e:'RECIBIDA',u:'Sistema',t:dia(-15),m:''},{e:'RECHAZADA',u:'Administrador',t:dia(-13),m:'Por cobertura geográfica no podemos atender esta solicitud.'}]}];
+let OBRAS=[
+ {id:1,t:'Pasarela metálica industrial',c:'Estructuras metálicas',d:'Pasarela peatonal de 18 m con barandas.',dest:true,act:true},
+ {id:2,t:'Galpón de almacenamiento',c:'Obras civiles',d:'Galpón de 400 m2 con cubierta liviana.',dest:false,act:true},
+ {id:3,t:'Mantención de línea de transporte',c:'Mantenimiento',d:'Mantención correctiva de transportadores.',dest:false,act:true},
+ {id:4,t:'Carro de arrastre reforzado',c:'Fabricación especial',d:'Carro para 2 toneladas de carga.',dest:false,act:true}];
+let sesion=null,paso=1,archivos=[],ultimoCodigo=null,pagina=1,detalleId=null,fallos={},filtroCat='Todas';
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const fmt=d=>new Date(d).toLocaleDateString('es-CL');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const icono=i=>`<span class="ico"><svg viewBox="0 0 24 24">${i}</svg></span>`;
+function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(t._t);t._t=setTimeout(()=>t.style.display='none',2600)}
+function toggleMenu(){const n=$('#nav'),o=n.classList.toggle('open');$('.burger').setAttribute('aria-expanded',o)}
+/* ====== Validaciones (misma lógica que el módulo backend) ====== */
+function validarRUT(r){const l=String(r||'').replace(/[.\s-]/g,'').toUpperCase();if(!/^\d{7,8}[0-9K]$/.test(l))return false;let s=0,m=2;for(let i=l.length-2;i>=0;i--){s+=+l[i]*m;m=m===7?2:m+1}const x=11-(s%11);return(x===11?'0':x===10?'K':String(x))===l.slice(-1)}
+const validarEmail=e=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e||'');
+async function mimeReal(f){const b=new Uint8Array(await f.slice(0,8).arrayBuffer());const h=[...b].map(x=>x.toString(16).padStart(2,'0')).join('');
+ if(h.startsWith('25504446'))return'application/pdf';if(h.startsWith('ffd8ff'))return'image/jpeg';if(h.startsWith('89504e470d0a1a0a'))return'image/png';
+ if(new TextDecoder().decode(b.slice(0,6)).match(/^AC10\d\d$/))return'image/vnd.dwg';return null}
+function marca(id,ok){const c=$('#'+id).closest('.campo');c.classList.toggle('err',!ok);c.classList.toggle('okc',ok);return ok}
+/* ====== Enrutamiento ====== */
+const PROTEGIDAS=['panel','detalle','cms'];
+function go(v){location.hash='#'+v}
+function render(){
+  let v=(location.hash||'#inicio').slice(1);if(!$(`[data-view="${v}"]`))v='inicio';
+  if(PROTEGIDAS.includes(v)&&!sesion)v='login';
+  $$('.view').forEach(s=>s.classList.toggle('on',s.dataset.view===v));
+  $$('nav a[data-nav]').forEach(a=>a.classList.toggle('act',a.dataset.nav===v));
+  $('#nav').classList.remove('open');window.scrollTo(0,0);
+  if(v==='panel')renderPanel();if(v==='detalle')renderDetalle();if(v==='cms')renderCMS();if(v==='portafolio')renderPortafolio();
+  if(v==='confirmacion'&&ultimoCodigo){$('#cod-ok').textContent=ultimoCodigo}
+  document.body.dataset.vista=v;
+}
+window.addEventListener('hashchange',render);
+/* ====== Público: servicios y portafolio ====== */
+function cardServ(s){return `<div class="card">${icono(s.i)}<h3>${s.n}</h3><p>${s.d}</p></div>`}
+$('#serv-dest').innerHTML=SERVICIOS.slice(0,3).map(cardServ).join('');$('#serv-all').innerHTML=SERVICIOS.map(cardServ).join('');
+$('#tipo').innerHTML+=SERVICIOS.map(s=>`<option>${s.n}</option>`).join('');$('#f-tipo').innerHTML+=SERVICIOS.map(s=>`<option>${s.n}</option>`).join('');
+$('#f-estado').innerHTML+=Object.entries(ESTADOS).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
+$('#o-cat').innerHTML=CATS.map(c=>`<option>${c}</option>`).join('');
+function renderPortafolio(){
+  $('#chips').innerHTML=['Todas',...CATS].map(c=>`<button class="chip ${c===filtroCat?'on':''}" aria-pressed="${c===filtroCat}" data-c="${c}">${c}</button>`).join('');
+  $$('#chips .chip').forEach(b=>b.onclick=()=>{filtroCat=b.dataset.c;renderPortafolio()});
+  const l=OBRAS.filter(o=>o.act&&(filtroCat==='Todas'||o.c===filtroCat)).sort((a,b)=>b.dest-a.dest);
+  $('#obras').innerHTML=l.length?l.map(o=>`<div class="card obra"><div class="foto">Fotografía de la obra<br>(a proveer por SEFEL)</div>${o.dest?'<span class="badge dest">Obra destacada</span> ':''}<span class="badge">${o.c}</span><h3 style="margin-top:8px">${esc(o.t)}</h3><p>${esc(o.d)}</p></div>`).join(''):'<p>No hay obras en esta categoría.</p>';
+}
+/* ====== Formulario de solicitud ====== */
+$('#desc').addEventListener('input',e=>{$('#cnt').textContent=e.target.value.trim().length});
+$('#rut').addEventListener('blur',e=>{if(e.target.value)marca('rut',validarRUT(e.target.value))});
+function setPaso(n){paso=n;$('#paso-1').style.display=n===1?'block':'none';$('#paso-2').style.display=n===2?'block':'none';$('#p2').classList.toggle('on',n===2);$('#ptxt').textContent=`Paso ${n} de 2`}
+$('#sig').onclick=()=>{
+  const r=[marca('nombre',$('#nombre').value.trim().length>=3),marca('rut',validarRUT($('#rut').value)),marca('email',validarEmail($('#email').value)),marca('tel',/^\+?\d[\d\s]{7,14}$/.test($('#tel').value))];
+  if(r.every(Boolean))setPaso(2);else $('#form-sol .campo.err input').focus();
+};
+$('#atras').onclick=()=>setPaso(1);
+$('#arch').addEventListener('change',async e=>{
+  const err=$('#e-arch');err.style.display='none';err.parentElement.classList.remove('err');
+  for(const f of e.target.files){
+    let m=null;
+    if(archivos.length>=5){m='Máximo 5 archivos por solicitud';}
+    else if(f.size>10*1024*1024){m=`"${f.name}" supera los 10 MB permitidos`;}
+    else{const mime=await mimeReal(f);if(!mime)m=`"${f.name}": tipo de archivo no permitido (solo PDF, JPG, PNG, DWG)`;else archivos.push({n:f.name,mime,b:f.size})}
+    if(m){err.textContent=m;err.style.display='block';err.parentElement.classList.add('err')}
+  }
+  e.target.value='';listarArch();
+});
+function listarArch(){$('#lista-arch').innerHTML=archivos.map((a,i)=>`<li><span>${esc(a.n)} · ${(a.b/1024).toFixed(0)} KB</span><button type="button" aria-label="Quitar ${esc(a.n)}" data-i="${i}">✕</button></li>`).join('');
+  $$('#lista-arch button').forEach(b=>b.onclick=()=>{archivos.splice(+b.dataset.i,1);listarArch()})}
+$('#form-sol').addEventListener('submit',e=>{
+  e.preventDefault();
+  const r=[marca('tipo',!!$('#tipo').value),marca('urg',!!$('#urg').value),marca('desc',$('#desc').value.trim().length>=30)];
+  const c=$('#c-cons');const okc=$('#cons').checked;c.classList.toggle('err',!okc);
+  if(!r.every(Boolean)||!okc)return;
+  const id=SOL.length+1,codigo='SEF-'+String(id).padStart(4,'0');
+  SOL.unshift({id,codigo,estado:'RECIBIDA',tipo:$('#tipo').value,urg:$('#urg').value,nombre:$('#nombre').value.trim(),rut:$('#rut').value,email:$('#email').value,tel:$('#tel').value,desc:$('#desc').value.trim(),ubic:$('#ubic').value,creada:new Date().toISOString(),arch:[...archivos],hist:[{e:'RECIBIDA',u:'Sistema',t:new Date().toISOString(),m:''}]});
+  ultimoCodigo=codigo;archivos=[];listarArch();e.target.reset();$('#cnt').textContent='0';setPaso(1);$$('.campo').forEach(x=>x.classList.remove('err','okc'));
+  go('confirmacion');
+});
+$('#copiar').onclick=async()=>{try{await navigator.clipboard.writeText(ultimoCodigo);toast('Código copiado: '+ultimoCodigo)}catch(e){toast('Seleccione y copie el código: '+ultimoCodigo)}};
+$('#ley-ver').onclick=e=>{e.preventDefault();const b=$('#ley-res'),a=b.style.display==='none';b.style.display=a?'block':'none';$('#ley-ver').setAttribute('aria-expanded',a)};
+$('#ver-estado').onclick=()=>{setTimeout(()=>{$('#cod-in').value=ultimoCodigo},50)};
+/* ====== Consulta de estado ====== */
+function vigHTML(s){
+  if(s.estado!=='COTIZADA'||!s.vig)return '';
+  const d=Math.ceil((new Date(s.vig)-new Date())/864e5);
+  const cls=d<0?'bad':d<=7?'warn':'ok';const txt=d<0?'Cotización vencida: los precios deben recalcularse':`Cotización vigente: ${d} día${d===1?'':'s'} restante${d===1?'':'s'} (vigencia de 30 días)`;
+  return `<div class="vig ${cls}" style="margin-top:12px">${txt}</div>`}
+$('#consultar').onclick=()=>{
+  const c=$('#cod-in').value.trim().toUpperCase();const s=SOL.find(x=>x.codigo===c);
+  const campo=$('#cod-in').closest('.campo');campo.classList.toggle('err',!s);
+  $('#res-estado').innerHTML=s?`<div class="card"><p class="ayuda">Código</p><h3>${s.codigo}</h3><p style="margin:8px 0"><span class="st st-${s.estado}">${ESTADOS[s.estado]}</span></p>
+   <p class="ayuda">Última actualización: ${fmt(s.hist[s.hist.length-1].t)}</p>${s.hist.filter(h=>h.m).slice(-1).map(h=>`<div class="aviso" style="margin-top:12px"><b>Mensaje de SEFEL:</b> ${esc(h.m)}</div>`).join('')}${(s.docs||[]).length?`<h4 style="margin-top:14px">Documentos de SEFEL</h4><ul class="archivos">${s.docs.map(a=>`<li><span>${esc(a.n)} · ${(a.b/1024).toFixed(0)} KB</span><button type="button" style="color:var(--azul-2);font-size:.85rem" onclick="toast('Demostración: descarga de ${esc(a.n)}')">Descargar</button></li>`).join('')}</ul>`:''}${vigHTML(s)}</div>`:'';
+};
+/* ====== Login ====== */
+$('#form-login').addEventListener('submit',e=>{
+  e.preventDefault();const m=$('#l-mail').value.trim().toLowerCase(),p=$('#l-pass').value,er=$('#l-err');
+  if((fallos[m]||0)>=5){er.textContent='Cuenta bloqueada temporalmente. Intente nuevamente en 15 minutos.';er.style.display='block';return}
+  const u=USUARIOS[m];
+  if(!u||u.p!==p){fallos[m]=(fallos[m]||0)+1;er.textContent='Credenciales inválidas';er.style.display='block';return}
+  fallos[m]=0;er.style.display='none';sesion={email:m,...u};$('#l-pass').value='';go('panel');
+});
+function logout(){sesion=null;go('inicio')}
+/* ====== Panel ====== */
+function renderPanel(){
+  $('#rol-pill').textContent=sesion.rol;$('#rol-pill2').textContent=sesion.rol;
+  const cnt=k=>SOL.filter(s=>s.estado===k).length;
+  $('#kpis').innerHTML=Object.entries(ESTADOS).map(([k,v])=>`<div class="kpi"><b>${cnt(k)}</b><span>${v}</span></div>`).join('');
+  const fe=$('#f-estado').value,ft=$('#f-tipo').value;
+  const l=SOL.filter(s=>(!fe||s.estado===fe)&&(!ft||s.tipo===ft)).sort((a,b)=>new Date(b.creada)-new Date(a.creada));
+  const por=5,tp=Math.max(1,Math.ceil(l.length/por));pagina=Math.min(pagina,tp);
+  $('#tbody').innerHTML=l.slice((pagina-1)*por,pagina*por).map(s=>`<tr class="fila-click" tabindex="0" data-id="${s.id}"><td data-l="Código"><b>${s.codigo}</b></td><td data-l="Cliente">${esc(s.nombre)}</td><td data-l="Servicio">${s.tipo}</td><td data-l="Urgencia">${s.urg.replace('_',' ')}</td><td data-l="Fecha">${fmt(s.creada)}</td><td data-l="Estado"><span class="st st-${s.estado}">${ESTADOS[s.estado]}</span></td></tr>`).join('')||'<tr><td colspan="6">No hay solicitudes con esos filtros.</td></tr>';
+  $('#pag-info').textContent=`${l.length} solicitud(es) · página ${pagina} de ${tp}`;
+  $('#pg-prev').disabled=pagina<=1;$('#pg-next').disabled=pagina>=tp;
+  $$('#tbody tr[data-id]').forEach(r=>{const a=()=>{detalleId=+r.dataset.id;go('detalle')};r.onclick=a;r.onkeydown=e=>{if(e.key==='Enter')a()}});
+}
+$('#f-estado').onchange=()=>{pagina=1;renderPanel()};$('#f-tipo').onchange=()=>{pagina=1;renderPanel()};
+$('#pg-prev').onclick=()=>{pagina--;renderPanel()};$('#pg-next').onclick=()=>{pagina++;renderPanel()};
+/* ====== Detalle ====== */
+function renderDetalle(){
+  const s=SOL.find(x=>x.id===detalleId);$('#rol-pill2').textContent=sesion.rol;
+  const opts=TRANS[s.estado];
+  $('#detalle-cont').innerHTML=`<div class="grid g2" style="align-items:start">
+  <div class="card"><h2>${s.codigo} <span class="st st-${s.estado}" style="font-size:.8rem;vertical-align:middle">${ESTADOS[s.estado]}</span></h2>
+   <p><b>Cliente:</b> ${esc(s.nombre)} · RUT ${esc(s.rut)}</p><p><b>Contacto:</b> ${esc(s.email)} · ${esc(s.tel)}</p>
+   <p><b>Servicio:</b> ${s.tipo} · <b>Urgencia:</b> ${s.urg.replace('_',' ')}</p><p><b>Ubicación:</b> ${esc(s.ubic||'No indicada')}</p>
+   <p style="margin-top:8px"><b>Descripción:</b><br>${esc(s.desc)}</p>
+   <h3 style="margin:16px 0 8px">Adjuntos</h3>${s.arch.length?`<ul class="archivos">${s.arch.map(a=>`<li><span>${esc(a.n)} · ${(a.b/1024).toFixed(0)} KB</span><button type="button" style="color:var(--azul-2);font-size:.85rem" onclick="toast('Demostración: descarga de ${esc(a.n)}')">Descargar</button></li>`).join('')}</ul>`:'<p class="ayuda">Sin adjuntos.</p>'}
+   <h3 style="margin:16px 0 8px">Documentos enviados al cliente</h3>${(s.docs||[]).length?`<ul class="archivos">${s.docs.map(a=>`<li><span>${esc(a.n)} · ${(a.b/1024).toFixed(0)} KB</span></li>`).join('')}</ul>`:'<p class="ayuda">Aún no se han adjuntado documentos.</p>'}
+   <div class="campo" style="margin-top:8px"><label for="n-doc">Adjuntar documento PDF para el cliente (cotización, informe o plano)</label><input id="n-doc" type="file" accept=".pdf"><div class="msg-err" id="e-doc">Solo se permite un archivo PDF de hasta 10 MB.</div></div>
+   ${vigHTML(s)}</div>
+  <div><div class="card" style="margin-bottom:16px"><h3 style="margin-bottom:8px">Actualizar estado</h3>
+   ${opts.length?`<div class="campo"><label for="n-estado">Nuevo estado</label><select id="n-estado">${opts.map(o=>`<option value="${o}" ${o==='COTIZADA'&&sesion.rol!=='GERENCIA'?'disabled':''}>${ESTADOS[o]}${o==='COTIZADA'&&sesion.rol!=='GERENCIA'?' (requiere Gerencia)':''}</option>`).join('')}</select></div>
+   <div class="campo"><label for="n-msg">Mensaje visible para el cliente</label><textarea id="n-msg" style="min-height:70px"></textarea></div>
+   ${sesion.rol!=='GERENCIA'&&opts.includes('COTIZADA')?'<div class="aviso" style="font-size:.85rem">Marcar una solicitud como Cotizada requiere la autorización de Gerencia (Sebastián o Felipe).</div>':''}
+   <button class="btn btn-p" id="guardar-estado">Guardar cambio</button>`:'<p class="ayuda">Estado final: no admite más cambios.</p>'}</div>
+  <div class="card"><h3 style="margin-bottom:8px">Historial</h3><ul class="tl">${s.hist.map(h=>`<li><b>${ESTADOS[h.e]}</b> <small>· ${fmt(h.t)} · ${esc(h.u)}</small>${h.m?`<br>${esc(h.m)}`:''}</li>`).join('')}</ul></div></div></div>`;
+  $('#n-doc').onchange=e=>{const f=e.target.files[0],c=e.target.closest('.campo');if(!f)return;
+    const ok=/\.pdf$/i.test(f.name)&&f.size<=10*1024*1024;c.classList.toggle('err',!ok);
+    if(ok){(s.docs=s.docs||[]).push({n:f.name,b:f.size});toast('Documento adjuntado: el cliente podrá verlo al consultar su código');renderDetalle()}};
+  const g=$('#guardar-estado');if(g)g.onclick=()=>{
+    const ne=$('#n-estado').value;if(ne==='COTIZADA'&&sesion.rol!=='GERENCIA'){toast('Acción no autorizada para su rol');return}
+    s.hist.push({e:ne,u:sesion.nombre,t:new Date().toISOString(),m:$('#n-msg').value.trim()});s.estado=ne;
+    if(ne==='COTIZADA')s.vig=dia(30);toast('Estado actualizado a '+ESTADOS[ne]);renderDetalle();
+  };
+}
+/* ====== CMS ====== */
+function renderCMS(){
+  $('#cms-lista').innerHTML=OBRAS.map(o=>`<div class="card" style="margin-bottom:10px"><b>${esc(o.t)}</b> <span class="badge">${o.c}</span> ${o.act?'':'<span class="badge">Oculta</span>'} ${o.dest?'<span class="badge dest">Destacada</span>':''}<br>
+  <button class="btn btn-s btn-sm" data-d="${o.id}" style="margin-top:8px">${o.dest?'Quitar destacado':'Destacar obra'}</button> <button class="btn btn-s btn-sm" data-a="${o.id}" style="margin-top:8px">${o.act?'Ocultar':'Publicar'}</button></div>`).join('');
+  $$('[data-d]').forEach(b=>b.onclick=()=>{const o=OBRAS.find(x=>x.id==b.dataset.d);o.dest=!o.dest;renderCMS()});
+  $$('[data-a]').forEach(b=>b.onclick=()=>{const o=OBRAS.find(x=>x.id==b.dataset.a);o.act=!o.act;renderCMS()});
+}
+$('#form-obra').addEventListener('submit',e=>{e.preventDefault();const ok=marca('o-tit',$('#o-tit').value.trim().length>2);if(!ok)return;
+  OBRAS.push({id:OBRAS.length+1,t:$('#o-tit').value.trim(),c:$('#o-cat').value,d:$('#o-desc').value.trim(),dest:false,act:true});e.target.reset();$$('#form-obra .campo').forEach(x=>x.classList.remove('okc'));renderCMS();toast('Obra publicada en el portafolio')});
+render();
+</script>
+</body>
+</html>

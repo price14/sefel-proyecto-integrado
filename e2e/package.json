@@ -1,0 +1,12 @@
+{
+  "name": "sefel-e2e",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Recorrido automatizado de la Matriz 4.1 con Playwright (evidencias E-01 a E-35)",
+  "scripts": {
+    "evidencias": "node recorrido.mjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.65.2"
+  }
+}
