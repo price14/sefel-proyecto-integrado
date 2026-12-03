@@ -28,7 +28,7 @@ Despliegue local con Docker Compose según la decisión CC-31. WhatsApp se simul
 Requisitos: Docker Desktop (con la virtualización activada en la BIOS) y Git. Para correr las pruebas se necesita además Node.js 22 o superior.
 
 ```bash
-git clone <url-del-repositorio> sefel && cd sefel
+git clone https://github.com/price14/sefel-proyecto-integrado.git sefel && cd sefel
 cp .env.example .env          # y cambie las claves de ejemplo
 docker compose up -d --build
 ```
